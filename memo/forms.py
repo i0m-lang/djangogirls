@@ -1,12 +1,9 @@
-from django.contrib.auth.forms import UserCreationForm
+from django import forms
 
-from .models import User
+from .models import Post
 
+class PostForm(forms.ModelForm):
 
-class SignUpForm(UserCreationForm):
     class Meta:
-        model = User
-        fields = (
-            "account_id",
-            "name",
-        )
+        model = Post
+        fields = ('title', 'text',)
